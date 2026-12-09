@@ -1,0 +1,30 @@
+Package: statreport
+Title: Analyses Statistiques Automatisees et Rapports Word
+Version: 0.1.0
+Authors@R: 
+    person("GeoAgri", "Data Analytics", , "gadasolution.rdc@gmail.com", role = c("aut", "cre"))
+Description: Choix automatique et verification des conditions
+    d'application de tests statistiques (khi-deux, Fisher, t de
+    Student/Welch, Wilcoxon, ANOVA, Kruskal-Wallis), tableaux flextable,
+    figures ggplot2 et generation d'un rapport Word complet pour n'importe
+    quelle etude.
+License: GPL (>= 3)
+Config/roxygen2/version: 8.1.2
+Encoding: UTF-8
+Language: fr
+Roxygen: list(markdown = TRUE)
+Depends: 
+    R (>= 4.0.0)
+Imports: 
+    flextable,
+    ggplot2,
+    grDevices,
+    officer,
+    readxl,
+    scales,
+    stats,
+    tools,
+    utils
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
