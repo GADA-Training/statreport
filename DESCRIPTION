@@ -18,7 +18,6 @@ Depends:
 Imports: 
     flextable,
     ggplot2,
-    grDevices,
     officer,
     readxl,
     scales,
