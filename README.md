@@ -1,16 +1,12 @@
 
 # statreport
 
-Analyses statistiques automatisees et rapports Word pour n'importe quelle etude.
-
-- Choix **et verification** automatiques des tests (normalite, homogeneite des variances)
-- Tableaux (flextable) et figures (ggplot2)
-- Rapport Word complet en une seule fonction
+Analyses statistiques reproductibles et rapports professionnels.
 
 ## Installation
 
 ```r
-# install.packages("remotes")
+install.packages("remotes")
 remotes::install_github("GADA-Training/statreport")
 ```
 
@@ -19,22 +15,23 @@ remotes::install_github("GADA-Training/statreport")
 ```r
 library(statreport)
 
-generer_rapport(
+audit_donnees(donnees_exemple(), "region")$score_qualite
+
+generer_rapport_pro(
   donnees          = donnees_exemple(),
   variable_groupe  = "region",
   variables_cat    = c("sexe", "niveau", "satisfaction"),
   variables_quanti = c("age", "revenu", "score"),
-  fichier_sortie   = "Rapport_Exemple.docx",
-  titre_rapport    = "Etude exemple"
+  titre            = "Etude exemple",
+  fichier          = "Rapport_Exemple.docx",
+  dossier          = "."
 )
+```
 
-# Avec un fichier Excel :
-# generer_rapport(chemin_donnees = "enquete.xlsx", nom_feuille = "Donnees",
-#                 variable_groupe = "commune", variables_cat = c("sexe"),
-#                 variables_quanti = c("revenu"))
+Plan d'analyses depuis un fichier YAML :
 
-# Analyses ponctuelles
-verifier_conditions(mtcars$mpg, mtcars$cyl)
-executer_test(mtcars$mpg, mtcars$cyl)
+```r
+plan <- lire_plan(system.file("extdata", "objectifs_exemple.yaml", package = "statreport"))
+plan_analyses(plan, donnees_exemple())
 ```
 

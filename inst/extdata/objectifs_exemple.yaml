@@ -1,0 +1,13 @@
+
+titre: "Etude exemple"
+groupe: "region"
+objectifs:
+  - numero: 1
+    titre: "Caracteristiques socio-demographiques"
+    variables_cat: [sexe, niveau]
+    variables_quanti: [age]
+  - numero: 2
+    titre: "Satisfaction et revenu"
+    variables_cat: [satisfaction]
+    variables_quanti: [revenu, score]
+

@@ -1,11 +1,17 @@
 
-#' statreport : analyses statistiques automatisees et rapports Word
+#' statreport : analyses statistiques reproductibles et rapports professionnels
 #'
-#' Choix et verification automatiques des tests statistiques, tableaux,
-#' figures et rapport Word pour n'importe quelle etude.
+#' Audit des donnees, choix et verification automatiques des tests, tailles
+#' d'effet, comparaisons multiples, modeles, tableaux, graphiques, rapports
+#' Word et tableaux de bord.
 #'
 #' @keywords internal
 "_PACKAGE"
 
-utils::globalVariables(c("g", "v", "pct", "modalite", "etiquette"))
+#' @importFrom rlang .data
+NULL
+
+utils::globalVariables(c("g", "v", "pct", "modalite", "etiquette", "x", "label",
+  "valeur", "ic_bas", "ic_haut", "lettre", "y", "ajustees", "residus", "th",
+  "emp", "estimation", "se", "p_ajustee", "signif", "Freq", "groupe"))
 

@@ -4,3 +4,9 @@
 .httr-oauth
 .DS_Store
 .quarto
+.Ruserdata
+*.Rcheck/
+*.tar.gz
+*.docx
+*.html
+journal_reproductibilite.json

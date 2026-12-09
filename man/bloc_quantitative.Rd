@@ -28,7 +28,7 @@ Une liste utilisable par \code{\link{construire_ft}}.
 }
 \description{
 Statistique descriptive par groupe (moyenne +/- ecart-type si un test
-parametrique est retenu, sinon mediane (Q1-Q3)) et test choisi
+parametrique est retenu, sinon mediane [Q1-Q3]) et test choisi
 automatiquement apres verification des conditions.
 }
 \examples{

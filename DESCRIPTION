@@ -1,6 +1,6 @@
 Package: statreport
 Title: Analyses Statistiques Automatisees et Rapports Word
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: 
     person("GeoAgri", "Data Analytics", , "gadasolution.rdc@gmail.com", role = c("aut", "cre"))
 Description: Choix automatique et verification des conditions
@@ -16,15 +16,34 @@ Roxygen: list(markdown = TRUE)
 Depends: 
     R (>= 4.0.0)
 Imports: 
+    checkmate,
+    digest,
     flextable,
+    FSA,
     ggplot2,
+    gtsummary,
+    jsonlite,
+    multcompView,
     officer,
     readxl,
+    rlang,
+    rstatix,
     scales,
     stats,
     tools,
-    utils
+    utils,
+    withr,
+    yaml
 Suggests: 
+    lme4,
+    lmerTest,
+    MASS,
+    mice,
+    naniar,
+    psych,
+    pwr,
+    sf,
+    survey,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 URL: https://github.com/GADA-Training/statreport

@@ -4,10 +4,19 @@
 \name{statreport-package}
 \alias{statreport}
 \alias{statreport-package}
-\title{statreport : analyses statistiques automatisees et rapports Word}
+\title{statreport : analyses statistiques reproductibles et rapports professionnels}
 \description{
-Choix et verification automatiques des tests statistiques, tableaux,
-figures et rapport Word pour n'importe quelle etude.
+Audit des donnees, choix et verification automatiques des tests, tailles
+d'effet, comparaisons multiples, modeles, tableaux, graphiques, rapports
+Word et tableaux de bord.
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/GADA-Training/statreport}
+  \item Report bugs at \url{https://github.com/GADA-Training/statreport/issues}
+}
+
 }
 \author{
 \strong{Maintainer}: GeoAgri Data Analytics \email{gadasolution.rdc@gmail.com}
