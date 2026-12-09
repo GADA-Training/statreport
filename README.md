@@ -1,37 +1,96 @@
-
 # statreport
 
-Analyses statistiques reproductibles et rapports professionnels.
+**Version actuelle :** `0.3.0`  
+**Depot :** `GADA-Training/statreport`
 
-## Installation
+`statreport` est un package R concu pour automatiser l'audit de donnees, la selection et l'execution de tests statistiques, le calcul des tailles d'effet et de puissance, ainsi que la production de syntheses et rapports reproductibles.
 
+---
+
+## Module `R/tests_complets_fromont_article.R`
+
+### A quoi sert ce script ?
+Ce script integre dans `statreport` l'ensemble des outils statistiques, tailles d'effet, calculs de puissance / dimensionnement et concepts theoriques inspires du polycopie *Tests statistiques* (Magalie Fromont) et des bonnes pratiques d'interpretation methodologique.
+
+Il couvre notamment :
+- **Decision statistique (`decider_test()`)** : evaluation formelle de la *p*-valeur face au seuil alpha (risque de premiere espece), avec formulation claire du rejet ou non-rejet de H0.
+- **Theorie des tests et puissance (`analyser_fonction_test()`)** : evaluation de la fonction de test phi(x) (tests non randomises a valeurs dans {0, 1} ou randomises a valeurs dans [0, 1]), regions critiques unilaterales/bilaterales, risque de seconde espece beta et simulation Monte Carlo de la courbe de puissance 1 - beta(theta).
+- **Tests parametriques** : test *t* de Student sur 1 echantillon (`tester_un_echantillon_t()`), test du Khi-deux sur la variance (`tester_variance_chi2()`), test *F* de Fisher d'egalite des variances (`tester_egalite_variances()`), comparaison de 2 echantillons Student / Welch / apparie (`tester_deux_echantillons_complet()`), ANOVA a 1 facteur avec eta2, omega2 et post-hoc (`tester_un_facteur_complet()`), et ANOVA a 2 facteurs avec eta2 partiel (`tester_anova_deux_facteurs()`).
+- **Tests non parametriques** : Mann-Whitney / Wilcoxon sur les rangs avec gestion des ex-aequo (`tester_deux_echantillons_complet()`), test des signes (`tester_signes()`), test de Friedman avec W de Kendall (`tester_friedman()`) et test de Kolmogorov-Smirnov (`tester_kolmogorov_smirnov()`).
+- **Variables categorielles et proportions** : Khi-deux d'adequation et d'independance avec V de Cramer, test exact de Fisher, test de McNemar (`tester_categoriel_complet()`) et tests de proportions (`tester_proportions()`).
+- **Correlations, tailles d'effet et dimensionnement** : correlations de Pearson et Spearman (`tester_correlation_complete()`), d de Cohen (`cohens_d_effet()`) et calcul de taille d'echantillon / puissance (`dimensionner_etude()`).
+
+---
+
+## Guide d'utilisation etape par etape
+
+### Etape 1 : Installer et charger `statreport`
 ```r
-install.packages("remotes")
-remotes::install_github("GADA-Training/statreport")
-```
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
 
-## Exemple
-
-```r
+remotes::install_github("GADA-Training/statreport", ref = "master", upgrade = FALSE)
 library(statreport)
-
-audit_donnees(donnees_exemple(), "region")$score_qualite
-
-generer_rapport_pro(
-  donnees          = donnees_exemple(),
-  variable_groupe  = "region",
-  variables_cat    = c("sexe", "niveau", "satisfaction"),
-  variables_quanti = c("age", "revenu", "score"),
-  titre            = "Etude exemple",
-  fichier          = "Rapport_Exemple.docx",
-  dossier          = "."
-)
+packageVersion("statreport")
 ```
 
-Plan d'analyses depuis un fichier YAML :
-
+### Etape 2 : Decision statistique et fonction de test phi(x)
 ```r
-plan <- lire_plan(system.file("extdata", "objectifs_exemple.yaml", package = "statreport"))
-plan_analyses(plan, donnees_exemple())
+decider_test(p_value = 0.018, alpha = 0.05)$conclusion
+
+sim_norm <- function(theta, n_sim) rnorm(n_sim, mean = theta, sd = 1)
+res_phi <- analyser_fonction_test(
+  stat_obs = c(0.8, 2.1, 1.96),
+  theta_grid = seq(0, 3.5, by = 0.5),
+  sim_fun = sim_norm,
+  seuil = 1.645,
+  direction = "greater",
+  n_sim = 1000L
+)
+res_phi$phi_obs
+res_phi$courbe_puissance
 ```
 
+### Etape 3 : Comparer des groupes et calculer les tailles d'effet
+```r
+set.seed(42)
+x <- rnorm(25, mean = 100, sd = 12)
+y <- rnorm(25, mean = 108, sd = 12)
+
+res_1e <- tester_un_echantillon_t(x, mu0 = 100)
+res_var <- tester_variance_chi2(x, sigma0_sq = 144)
+res_fvar <- tester_egalite_variances(x, y)
+res_2ech <- tester_deux_echantillons_complet(x, y)
+res_2ech$methode
+res_2ech$p_value
+res_2ech$cohens_d
+tester_signes(x, m0 = 100)$p_value
+```
+
+### Etape 4 : ANOVA, Friedman, Kolmogorov-Smirnov et correlations
+```r
+set.seed(123)
+val <- c(rnorm(12, 20, 3), rnorm(12, 24, 3), rnorm(12, 28, 3))
+grp <- factor(rep(c("T1", "T2", "T3"), each = 12))
+bloc <- factor(rep(paste0("B", 1:12), times = 3))
+f2 <- factor(rep(c("A", "B"), length.out = 36))
+
+res_a1 <- tester_un_facteur_complet(val, grp)
+res_a2 <- tester_anova_deux_facteurs(val, grp, f2, avec_interaction = FALSE)
+res_fr <- tester_friedman(val, grp, bloc)
+res_ks <- tester_kolmogorov_smirnov(x, y)
+res_cor <- tester_correlation_complete(x, y)
+```
+
+### Etape 5 : Tableaux categoriels, proportions et dimensionnement d'etude
+```r
+cat1 <- sample(c("Positif", "Negatif"), 50, replace = TRUE)
+cat2 <- sample(c("ZoneA", "ZoneB"), 50, replace = TRUE)
+res_cat <- tester_categoriel_complet(cat1, cat2)
+res_cat$v_cramer
+
+res_p1 <- tester_proportions(x = 32, n = 50, p0 = 0.5)
+res_p2 <- tester_proportions(x = c(32, 20), n = c(50, 50))
+dimensionner_etude(type_test = "t", puissance = 0.80, effet = 0.5, alpha = 0.05)
+```
