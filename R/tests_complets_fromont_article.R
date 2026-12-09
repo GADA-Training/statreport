@@ -198,7 +198,7 @@ tester_egalite_variances <- function(x, y, alpha = 0.05) {
     ddl = unname(ft$parameter),
     p_value = ft$p.value,
     intervalle_confiance = as.numeric(ft$conf.int),
-    decision = decider_test(ft$p_value, alpha)
+    decision = decider_test(ft$p.value, alpha)
   )
 }
 
@@ -293,7 +293,7 @@ tester_deux_echantillons_complet <- function(x, y,
     p_value = obj$p.value,
     cohens_d = cohens_d_effet(x, y, paired = FALSE),
     r_rang_biserial = r_rang_biserial,
-    decision = decider_test(obj$p_value, alpha)
+    decision = decider_test(obj$p.value, alpha)
   )
 }
 
@@ -460,7 +460,7 @@ tester_friedman <- function(y, groupes, blocs, alpha = 0.05) {
     ddl = unname(ft$parameter),
     p_value = ft$p.value,
     w_kendall = w_kendall,
-    decision = decider_test(ft$p_value, alpha)
+    decision = decider_test(ft$p.value, alpha)
   )
 }
 
@@ -485,7 +485,7 @@ tester_kolmogorov_smirnov <- function(x, y = NULL, alpha = 0.05) {
     methode = methode,
     statistique_D = unname(ks$statistic),
     p_value = ks$p.value,
-    decision = decider_test(ks$p_value, alpha)
+    decision = decider_test(ks$p.value, alpha)
   )
 }
 
@@ -512,7 +512,7 @@ tester_categoriel_complet <- function(x, y = NULL, p_attendu = NULL, mcnemar = F
       ddl = unname(chi$parameter),
       p_value = chi$p.value,
       v_cramer = v_cramer,
-      decision = decider_test(chi$p_value, alpha)
+      decision = decider_test(chi$p.value, alpha)
     ))
   }
   
@@ -525,7 +525,7 @@ tester_categoriel_complet <- function(x, y = NULL, p_attendu = NULL, mcnemar = F
       statistique_chi2 = unname(mc$statistic),
       ddl = unname(mc$parameter),
       p_value = mc$p.value,
-      decision = decider_test(mc$p_value, alpha)
+      decision = decider_test(mc$p.value, alpha)
     ))
   }
   
@@ -537,7 +537,7 @@ tester_categoriel_complet <- function(x, y = NULL, p_attendu = NULL, mcnemar = F
       tableau = tab,
       odds_ratio = unname(ft$estimate),
       p_value = ft$p.value,
-      decision = decider_test(ft$p_value, alpha)
+      decision = decider_test(ft$p.value, alpha)
     ))
   }
   
@@ -554,7 +554,7 @@ tester_categoriel_complet <- function(x, y = NULL, p_attendu = NULL, mcnemar = F
     ddl = unname(chi$parameter),
     p_value = chi$p.value,
     v_cramer = v_cramer,
-    decision = decider_test(chi$p_value, alpha)
+    decision = decider_test(chi$p.value, alpha)
   )
 }
 
@@ -598,7 +598,7 @@ tester_proportions <- function(x, n, p0 = NULL, exact = FALSE, alpha = 0.05) {
     proportions_observees = x / n,
     statistique_chi2 = unname(pt2$statistic),
     p_value = pt2$p.value,
-    decision = decider_test(pt2$p_value, alpha)
+    decision = decider_test(pt2$p.value, alpha)
   )
 }
 
@@ -624,7 +624,7 @@ tester_correlation_complete <- function(x, y, methode = NULL, alpha = 0.05) {
     statistique = unname(ct$statistic),
     p_value = ct$p.value,
     intervalle_confiance = if (!is.null(ct$conf.int)) as.numeric(ct$conf.int) else NA,
-    decision = decider_test(ct$p_value, alpha)
+    decision = decider_test(ct$p.value, alpha)
   )
 }
 
