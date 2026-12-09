@@ -1,6 +1,6 @@
 Package: statreport
 Title: Analyses Statistiques Automatisees et Rapports Word
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: 
     person("GeoAgri", "Data Analytics", , "gadasolution.rdc@gmail.com", role = c("aut", "cre"))
 Description: Choix automatique et verification des conditions
