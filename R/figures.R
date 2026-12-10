@@ -1,10 +1,12 @@
 
 #' Theme ggplot2 sobre pour rapports
 #' @param base_size Taille de base.
+#' @param style Nom d'un style de figure (NULL = style courant).
 #' @return Un theme ggplot2.
 #' @export
-theme_rapport <- function(base_size = 11) {
-  ggplot2::theme_minimal(base_size = base_size, base_family = "serif") +
+theme_rapport <- function(base_size = 11, style = NULL) {
+  s <- obtenir_style("figures", style)
+  ggplot2::theme_minimal(base_size = base_size, base_family = s$famille) +
     ggplot2::theme(
       plot.title       = ggplot2::element_text(face = "bold", hjust = 0),
       panel.grid.minor = ggplot2::element_blank(),
@@ -14,11 +16,11 @@ theme_rapport <- function(base_size = 11) {
 
 #' Palette de couleurs nommee pour les groupes
 #' @param noms Vecteur de noms de groupes.
-#' @param couleurs Vecteur de couleurs hexadecimales (recyclees).
+#' @param couleurs Vecteur de couleurs hexadecimales ; NULL = palette du style courant.
 #' @return Un vecteur de couleurs nomme.
 #' @export
-definir_palette <- function(noms,
-    couleurs = c("#2C5F7C", "#D98E04", "#4C7A57", "#B0413E", "#6B5B95", "#8C8C8C")) {
+definir_palette <- function(noms, couleurs = NULL) {
+  if (is.null(couleurs)) couleurs <- obtenir_style("figures")$couleurs
   stats::setNames(rep_len(couleurs, length(noms)), noms)
 }
 

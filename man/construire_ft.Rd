@@ -9,8 +9,9 @@ construire_ft(
   noms_groupes,
   entetes_groupes = noms_groupes,
   titre_colonne = "Caractéristique",
-  police = "Times New Roman",
-  taille = 9
+  police = NULL,
+  taille = NULL,
+  style = NULL
 )
 }
 \arguments{
@@ -23,9 +24,11 @@ ou \code{\link{bloc_quantitative}}.}
 
 \item{titre_colonne}{Titre de la 1ere colonne.}
 
-\item{police}{Police du tableau.}
+\item{police}{Police du tableau ; NULL = police du style.}
 
-\item{taille}{Taille de police.}
+\item{taille}{Taille de police ; NULL = taille du style.}
+
+\item{style}{Nom d'un style de tableau (NULL = style courant, voir \code{\link{styles_tableaux}}).}
 }
 \value{
 Un objet \code{flextable}.

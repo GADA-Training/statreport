@@ -1,3 +1,11 @@
+# statreport 0.5.0
+
+* Choix de style pour les tableaux (6 styles) et les figures (4 styles) : `styles_tableaux()`, `styles_figures()`, `definir_style()`, `obtenir_style()`.
+* Apercu Word de tous les styles pour comparer : `apercu_styles()`.
+* Menu interactif et memorisation du choix : `choisir_style()` (persistant = TRUE).
+* `construire_ft()` et `style_ft()` acceptent `style` ; `theme_rapport()` et `definir_palette()` suivent le style de figure courant.
+* Style par defaut inchange (`booktabs` et `couleur_sobre`).
+
 # statreport 0.4.0
 
 * Tableau de bord d'étude (tableau_de_bord_etude()) en HTML et en Word, au style d'un mémoire : interprétations en français, numérotation des sections, analyse de sensibilité quand un groupe compte moins de 5 répondants.

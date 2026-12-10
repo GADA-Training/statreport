@@ -4,10 +4,12 @@
 \alias{theme_rapport}
 \title{Theme ggplot2 sobre pour rapports}
 \usage{
-theme_rapport(base_size = 11)
+theme_rapport(base_size = 11, style = NULL)
 }
 \arguments{
 \item{base_size}{Taille de base.}
+
+\item{style}{Nom d'un style de figure (NULL = style courant).}
 }
 \value{
 Un theme ggplot2.

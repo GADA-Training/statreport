@@ -1,6 +1,6 @@
 Package: statreport
 Title: Analyses Statistiques Automatisees et Rapports Word
-Version: 0.4.0
+Version: 0.5.0
 Authors@R: c(
     person("Fazili Bagalwa", "Arsène", role = c("aut", "cre"),
            email = "gadasolution.rdc@gmail.com"),

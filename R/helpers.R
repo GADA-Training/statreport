@@ -39,11 +39,6 @@ classer_effet <- function(x, famille = "d") {
   if (a < s[1]) "negligeable" else if (a < s[2]) "petit" else if (a < s[3]) "moyen" else "grand"
 }
 
-style_ft <- function(ft, taille = 9) {
-  ft <- flextable::font(ft, fontname = "Times New Roman", part = "all")
-  ft <- flextable::fontsize(ft, size = taille, part = "all")
-  ft <- flextable::bold(ft, part = "header")
-  ft <- flextable::theme_booktabs(ft)
-  flextable::autofit(ft)
+style_ft <- function(ft, taille = NULL, style = NULL) {
+  appliquer_style_ft(ft, style = style, taille = taille)
 }
-

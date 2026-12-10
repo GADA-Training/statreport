@@ -4,15 +4,12 @@
 \alias{definir_palette}
 \title{Palette de couleurs nommee pour les groupes}
 \usage{
-definir_palette(
-  noms,
-  couleurs = c("#2C5F7C", "#D98E04", "#4C7A57", "#B0413E", "#6B5B95", "#8C8C8C")
-)
+definir_palette(noms, couleurs = NULL)
 }
 \arguments{
 \item{noms}{Vecteur de noms de groupes.}
 
-\item{couleurs}{Vecteur de couleurs hexadecimales (recyclees).}
+\item{couleurs}{Vecteur de couleurs hexadecimales ; NULL = palette du style courant.}
 }
 \value{
 Un vecteur de couleurs nomme.
