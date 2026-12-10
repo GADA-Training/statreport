@@ -35,6 +35,10 @@ decider_test <- function(p_value, alpha = 0.05) {
 #' randomisee : valeur dans entre 0 et 1) et calcule le risque alpha et la puissance
 #' 1 - beta(theta) sur une grille de parametres theta.
 #'
+#' @details Le cadre de Neyman-Pearson (region critique, risque alpha, puissance
+#'   1 - beta(theta)) est implemente par cette fonction. Il n'existe pas de fonction
+#'   dediee au lemme de Neyman-Pearson ni aux tests uniformement les plus puissants (UMP).
+#'
 #' @param stat_obs Vecteur numerique de statistiques observees (ou tirages sous theta).
 #' @param theta_grid Vecteur de valeurs de parametre theta pour tracer la puissance.
 #' @param sim_fun Fonction(theta, n_sim) retournant un vecteur de statistiques sous theta.

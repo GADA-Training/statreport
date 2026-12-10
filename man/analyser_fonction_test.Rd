@@ -37,3 +37,8 @@ Evalue une fonction de test phi(x) dans entre 0 et 1 (non randomisee : 0 ou 1 ;
 randomisee : valeur dans entre 0 et 1) et calcule le risque alpha et la puissance
 1 - beta(theta) sur une grille de parametres theta.
 }
+\details{
+Le cadre de Neyman-Pearson (region critique, risque alpha, puissance
+1 - beta(theta)) est implemente par cette fonction. Il n'existe pas de fonction
+dediee au lemme de Neyman-Pearson ni aux tests uniformement les plus puissants (UMP).
+}
