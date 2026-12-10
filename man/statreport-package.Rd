@@ -19,11 +19,16 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: GeoAgri Data Analytics \email{gadasolution.rdc@gmail.com}
+\strong{Maintainer}: Fazili Bagalwa Arsène \email{gadasolution.rdc@gmail.com}
 
 Authors:
 \itemize{
-  \item GeoAgri Data Analytics \email{gadasolution.rdc@gmail.com}
+  \item Fazili Bagalwa Arsène \email{gadasolution.rdc@gmail.com}
+}
+
+Other contributors:
+\itemize{
+  \item GeoAgri Data Analytics [copyright holder]
 }
 
 }

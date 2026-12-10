@@ -1,8 +1,10 @@
 Package: statreport
 Title: Analyses Statistiques Automatisees et Rapports Word
-Version: 0.3.1
-Authors@R: 
-    person("GeoAgri", "Data Analytics", , "gadasolution.rdc@gmail.com", role = c("aut", "cre"))
+Version: 0.4.0
+Authors@R: c(
+    person("Fazili Bagalwa", "Arsène", role = c("aut", "cre"),
+           email = "gadasolution.rdc@gmail.com"),
+    person("GeoAgri Data Analytics", role = "cph"))
 Description: Choix automatique et verification des conditions
     d'application de tests statistiques (khi-deux, Fisher, t de
     Student/Welch, Wilcoxon, ANOVA, Kruskal-Wallis), tableaux flextable,
