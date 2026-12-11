@@ -3,6 +3,8 @@
 * Ajout de `assistant_ia()` : assistant optionnel utilisant des API de modeles de langage gratuites, avec chaine de secours (Groq en premier). Desactive par defaut : seules des metadonnees sont envoyees, et l'envoi exige `accord_envoi = TRUE`.
 * Ajout de `ia_contexte_etude()` pour construire ce resume sans donnees individuelles.
 * Les messages d'erreur indiquent desormais la raison de l'echec de chaque fournisseur.
+* Les reponses de l'assistant sont completes (limite de 1500 tokens) et concises (200 mots maximum).
+* La consigne interdit les conclusions causales et rappelle que la p-valeur ne mesure pas l'ampleur de l'effet.
 
 # statreport 0.5.0
 
