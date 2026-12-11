@@ -1,3 +1,9 @@
+# statreport 0.6.0
+
+* Ajout de `assistant_ia()` : assistant optionnel utilisant des API de modeles de langage gratuites, avec chaine de secours (Groq en premier). Desactive par defaut : seules des metadonnees sont envoyees, et l'envoi exige `accord_envoi = TRUE`.
+* Ajout de `ia_contexte_etude()` pour construire ce resume sans donnees individuelles.
+* Les messages d'erreur indiquent desormais la raison de l'echec de chaque fournisseur.
+
 # statreport 0.5.0
 
 * Choix de style pour les tableaux (6 styles) et les figures (4 styles) : `styles_tableaux()`, `styles_figures()`, `definir_style()`, `obtenir_style()`.
