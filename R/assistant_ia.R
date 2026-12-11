@@ -6,7 +6,9 @@
   "Explique les resultats en francais, simplement et en 200 mots maximum.",
   "N'invente aucune valeur absente du contexte et ne calcule pas de nouveaux chiffres.",
   "Si une information manque, dis-le.",
-  "Tu ne vois jamais les donnees individuelles, seulement des resumes."
+  "Tu ne vois jamais les donnees individuelles, seulement des resumes.",
+  "N'affirme jamais une cause ou un effet : un test indique une association ou une difference, pas une causalite.",
+  "Rappelle que la p-valeur ne mesure ni l'ampleur ni l'importance pratique de l'effet."
 )
 
 #' Contexte d'etude envoye a l'assistant (metadonnees seulement)
