@@ -31,10 +31,19 @@ ia_repondre_chaine <- function(messages,
          "les variables d'environnement (ex. GROQ_API_KEY).", call. = FALSE)
   }
 
+  echecs <- character(0)
+
   for (nom in names(fournisseurs)) {
     f <- fournisseurs[[nom]]
-    if (.ia_en_refroidissement(nom)) next
-    if (.ia_appels_jour(nom) >= f$quota_jour) next
+
+    if (.ia_en_refroidissement(nom)) {
+      echecs <- c(echecs, paste0(f$nom, " : en pause (erreur recente)"))
+      next
+    }
+    if (.ia_appels_jour(nom) >= f$quota_jour) {
+      echecs <- c(echecs, paste0(f$nom, " : quota du jour atteint"))
+      next
+    }
 
     assign(.ia_cle_jour(nom), .ia_appels_jour(nom) + 1, envir = .ia_etat)
     rep <- ia_appeler_fournisseur(f, messages)
@@ -44,13 +53,16 @@ ia_repondre_chaine <- function(messages,
     }
 
     switch(rep$raison,
-      limite = , reseau = , serveur = .ia_mettre_en_refroidissement(nom, refroidissement),
-      cle_refusee = .ia_mettre_en_refroidissement(nom, 1e9),
-      NULL
+           limite = , reseau = , serveur = .ia_mettre_en_refroidissement(nom, refroidissement),
+           cle_refusee = .ia_mettre_en_refroidissement(nom, 1e9),
+           NULL
     )
+
+    echecs <- c(echecs, paste0(f$nom, " : ", rep$raison))
     message(f$nom, " indisponible (", rep$raison, "), essai du suivant.")
   }
 
-  stop("Tous les fournisseurs sont indisponibles ou au quota du jour. ",
-       "Reessayez plus tard ou ajoutez une autre cle.", call. = FALSE)
+  stop("Aucun fournisseur n'a repondu.\n",
+       paste0("  - ", echecs, collapse = "\n"),
+       call. = FALSE)
 }
