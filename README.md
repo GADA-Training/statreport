@@ -14,7 +14,7 @@
 
 # statreport
 
-**Version actuelle :** `0.4.0`  
+**Version actuelle :** `0.6.0`  
 **Dépôt :** `GADA-Training/statreport`
 
 `statreport` est un package R conçu pour automatiser l'audit de données, la sélection et l'exécution de tests statistiques, le calcul des tailles d'effet et de puissance, ainsi que la production de synthèses et rapports reproductibles.
@@ -177,3 +177,21 @@ res_p1 <- tester_proportions(x = 32, n = 50, p0 = 0.5)
 res_p2 <- tester_proportions(x = c(32, 20), n = c(50, 50))
 dimensionner_etude(type_test = "t", puissance = 0.80, effet = 0.5, alpha = 0.05)
 ```
+
+## Assistant IA (optionnel, depuis la version 0.6.0)
+
+`assistant_ia()` pose une question en français à un modèle de langage gratuit (Groq par défaut, avec chaîne de secours vers d'autres fournisseurs) et renvoie une explication des résultats. Il ne calcule aucun nouveau chiffre.
+
+- Désactivé par défaut : l'envoi exige `accord_envoi = TRUE`.
+- Seules des métadonnées sont envoyées (nom du test, noms des variables, p-valeur, effectifs), jamais les données individuelles.
+- Nécessite une clé gratuite (variable `GROQ_API_KEY` dans `.Renviron`) et le package `httr2`.
+- Les services gratuits peuvent changer leurs modèles, leurs quotas et leurs conditions : vérifiez-les avant usage.
+
+```r
+ctx <- ia_contexte_etude("Kruskal-Wallis", c("acces_eau", "site"),
+                         p_value = 0.0123, effectifs = c(A = 34, B = 41))
+rep <- assistant_ia("Que signifie ce resultat pour mon memoire ?",
+                    contexte = ctx, accord_envoi = TRUE)
+cat(rep$texte, "\n\nFournisseur :", rep$fournisseur, "\n")
+```
+
