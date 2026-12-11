@@ -59,10 +59,10 @@ ia_fournisseurs_config <- function() {
 ia_appeler_fournisseur <- function(f, messages, timeout = 60) {
   cle <- Sys.getenv(f$cle_env, "")
   if (!nzchar(cle)) return(list(ok = FALSE, raison = "cle_absente"))
-  
+
   corps <- list(model = f$modele, messages = messages,
                 temperature = 0.2, max_tokens = 800)
-  
+
   resp <- tryCatch(
     httr2::request(paste0(f$base_url, "/chat/completions")) |>
       httr2::req_headers(Authorization = paste("Bearer", cle)) |>
@@ -73,16 +73,16 @@ ia_appeler_fournisseur <- function(f, messages, timeout = 60) {
     error = function(e) NULL
   )
   if (is.null(resp)) return(list(ok = FALSE, raison = "reseau"))
-  
+
   statut <- httr2::resp_status(resp)
   if (statut == 429) return(list(ok = FALSE, raison = "limite"))
   if (statut %in% c(401, 403)) return(list(ok = FALSE, raison = "cle_refusee"))
   if (statut >= 500) return(list(ok = FALSE, raison = "serveur"))
   if (statut >= 400) return(list(ok = FALSE, raison = "requete_invalide"))
-  
+
   contenu <- httr2::resp_body_json(resp)
   texte <- tryCatch(contenu$choices[[1]]$message$content, error = function(e) NULL)
   if (is.null(texte) || !nzchar(texte)) return(list(ok = FALSE, raison = "reponse_vide"))
-  
+
   list(ok = TRUE, texte = texte)
 }
