@@ -61,7 +61,7 @@ ia_appeler_fournisseur <- function(f, messages, timeout = 60) {
   if (!nzchar(cle)) return(list(ok = FALSE, raison = "cle_absente"))
 
   corps <- list(model = f$modele, messages = messages,
-                temperature = 0.2, max_tokens = 800)
+                temperature = 0.2, max_tokens = 1500)
 
   resp <- tryCatch(
     httr2::request(paste0(f$base_url, "/chat/completions")) |>
