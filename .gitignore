@@ -10,3 +10,5 @@
 *.docx
 *.html
 journal_reproductibilite.json
+~$*
+apercu_styles/

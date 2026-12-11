@@ -37,6 +37,7 @@ Imports:
     withr,
     yaml
 Suggests: 
+    httr2,
     lme4,
     lmerTest,
     MASS,

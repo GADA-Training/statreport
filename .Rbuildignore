@@ -4,3 +4,6 @@
 ^Script Packages\.R$
 ^Script_Packages\.R$
 ^finaliser_statreport\.R$
+^test_ia\.R$
+^README_IA\.md$
+^apercu_styles$
